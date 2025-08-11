@@ -43,6 +43,14 @@ async def fibonacci_endpoint(body: FibonacciRequest):
         headers={"Content-Type": "application/json"}
     )
 
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+@app.get("/")
+async def root():
+    return {"message": "Fibonacci API up", "docs": "/docs", "post_fibonacci": "/fibonacci"}
+
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request: Request, exc: HTTPException):
     return JSONResponse(
@@ -56,3 +64,6 @@ def fastapi_entrypoint():
     uvicorn.run(app, host="0.0.0.0", port=8080)
 
 __all__ = ["app", "fastapi_entrypoint"]
+
+if __name__ == "__main__":
+    fastapi_entrypoint()
